@@ -1,11 +1,14 @@
 # Shortcuts for the bundle's native_std build config (see README.md).
 
-config := "native_std"
+config := "native_dev"
 
 default: build
 
+# The flight code is built in a nested CMake build, so its compile database is
+# not at the top of the build dir.
 configure:
     make {{config}}.prep
+    ln -sf build-{{config}}/native/default_cpu1/compile_commands.json compile_commands.json
 
 build:
     make {{config}}.install

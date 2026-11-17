@@ -10,7 +10,7 @@
 
 
 # The config names is a complete list of configurations to build
-CONFIG_NAMES := native_std native_eds
+CONFIG_NAMES := native_std native_eds native_dev
 CONFIG_NAMES += pc686_rtems5 gr712_rtems5
 CONFIG_NAMES += rpi_vxworks7 rpi_linux
 CONFIG_NAMES += qemu_yocto_linux
@@ -26,6 +26,7 @@ CFS_CONFIG_NAMES    := $(filter-out $(NONCFS_CONFIG_NAMES),$(CONFIG_NAMES))
 
 O_native_std = build-native_std
 O_native_eds = build-native_eds
+O_native_dev = build-native_dev
 O_pc686_rtems5 = build-pc686_rtems5
 O_gr712_rtems5 = build-gr712_rtems5
 O_rpi_vxworks7 = build-rpi_vxworks7
@@ -38,6 +39,7 @@ O_edslib = build-edslib
 # this is required for everything listed in CFS_CONFIG_NAMES
 ARCH_native_std = native
 ARCH_native_eds = native
+ARCH_native_dev = native
 ARCH_pc686_rtems5 = i686-rtems5
 ARCH_gr712_rtems5 = leon3-gaisler-rtems5
 ARCH_rpi_vxworks7 = arm-rpi-vxworks7
@@ -55,6 +57,16 @@ PREP_OPTS_native_std += -DCFE_EDS_ENABLED=OFF
 PREP_OPTS_native_std += -DMISSIONCONFIG=sample
 PREP_OPTS_native_std += -DCMAKE_BUILD_TYPE=debug
 PLATFORM_native_std  =  default_cpu1
+
+##############
+# Native development build, same as native_std without unit tests
+##############
+PREP_OPTS_native_dev += -DENABLE_UNIT_TESTS=FALSE
+PREP_OPTS_native_dev += -DSIMULATION=$(ARCH)
+PREP_OPTS_native_dev += -DCFE_EDS_ENABLED=OFF
+PREP_OPTS_native_dev += -DMISSIONCONFIG=sample
+PREP_OPTS_native_dev += -DCMAKE_BUILD_TYPE=debug
+PLATFORM_native_dev  =  default_cpu1
 
 ##############
 # EDS build
