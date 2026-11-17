@@ -3,8 +3,9 @@ extern "C" {
 #include "cfe.h"
 }
 
-#include <array>
 #include <numeric>
+
+#include "etl/vector.h"
 
 namespace {
 
@@ -24,10 +25,13 @@ extern "C" void MINIMAL_APP_Main(void)
 
     CFE_EVS_Register(nullptr, 0, CFE_EVS_EventFilter_BINARY);
 
-    constexpr std::array<int, 4> values{1, 2, 3, 4};
+    // Fixed capacity, storage is inside the object. No heap involved.
+    etl::vector<int, 8> values{1, 2, 3, 4};
+    values.push_back(5);
     const int sum = std::accumulate(values.begin(), values.end(), 0);
     CFE_EVS_SendEvent(kStartupEid, CFE_EVS_EventType_INFORMATION,
-                      "MINIMAL_APP started (C++), sum of values: %d", sum);
+                      "MINIMAL_APP started (C++), %u of %u values used, sum: %d",
+                      static_cast<unsigned>(values.size()), static_cast<unsigned>(values.capacity()), sum);
 
     uint32 seconds = 0;
     while (CFE_ES_RunLoop(&run_status)) {
