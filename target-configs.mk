@@ -64,7 +64,7 @@ PLATFORM_native_std  =  default_cpu1
 PREP_OPTS_native_dev += -DENABLE_UNIT_TESTS=FALSE
 PREP_OPTS_native_dev += -DSIMULATION=$(ARCH)
 PREP_OPTS_native_dev += -DCFE_EDS_ENABLED=OFF
-PREP_OPTS_native_dev += -DMISSIONCONFIG=sample
+PREP_OPTS_native_dev += -DMISSIONCONFIG=app
 PLATFORM_native_dev  =  default_cpu1
 # target-rules.mk appends CMAKE_BUILD_TYPE from this, so a build type in
 # PREP_OPTS would be overridden.
