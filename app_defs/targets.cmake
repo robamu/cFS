@@ -86,7 +86,7 @@ SET(SPACECRAFT_ID 0x42)
 # and must be loaded explicitly via startup script or command.
 # This list is effectively appended to every TGTx_APPLIST in targets.cmake.
 # Example:
-list(APPEND MISSION_GLOBAL_APPLIST minimal_app)
+list(APPEND MISSION_GLOBAL_APPLIST controller)
 
 # The "MISSION_GLOBAL_STATIC_APPLIST" is similar to MISSION_GLOBAL_APPLIST
 # but the apps are statically linked.
@@ -105,7 +105,7 @@ SET(MISSION_CPUNAMES cpu1)
 # all the CFS apps.  RISCV-64 is selected as the platform
 # to line up with expectations of next-gen flight hardware.
 SET(cpu1_PROCESSORID 1)
-SET(cpu1_APPLIST)
+SET(cpu1_APPLIST ci_lab to_lab)
 SET(cpu1_SYSTEM riscv64-poky-linux)
 
 # the EDS build always uses runtime mids, so in this configuration

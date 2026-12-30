@@ -15,7 +15,9 @@ function (generate_cfs_startup_script CFS_INSTALL_DIR)
     #                        0        = Just restart the Application
     #                        Non-Zero = Do a cFE Processor Reset
     file (WRITE ${STARTUP_FILE}
-        "CFE_APP, minimal_app, MINIMAL_APP_Main,   MINIMAL_APP,  50,   32768, 0x0, 0;\n"
+        "CFE_APP, controller,  CONTROLLER_Main,    CONTROLLER,   50,   32768, 0x0, 0;\n"
+        "CFE_APP, ci_lab,      CI_LAB_AppMain,     CI_LAB,       60,   16384, 0x0, 0;\n"
+        "CFE_APP, to_lab,      TO_LAB_AppMain,     TO_LAB,       70,   16384, 0x0, 0;\n"
     )
 
     # the rest of the apps can vary by config

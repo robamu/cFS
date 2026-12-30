@@ -1,0 +1,14 @@
+#ifndef CONTROLLER_MSGIDS_H
+#define CONTROLLER_MSGIDS_H
+
+/* Also included by the TO_LAB subscription table, so this has to be valid C. */
+
+#include "cfe_core_api_base_msgids.h"
+
+#define CONTROLLER_CMD_TOPICID  0x87
+#define CONTROLLER_PONG_TOPICID 0x87
+
+#define CONTROLLER_CMD_MID  CFE_PLATFORM_CMD_TOPICID_TO_MIDV(CONTROLLER_CMD_TOPICID)
+#define CONTROLLER_PONG_MID CFE_PLATFORM_TLM_TOPICID_TO_MIDV(CONTROLLER_PONG_TOPICID)
+
+#endif /* CONTROLLER_MSGIDS_H */
